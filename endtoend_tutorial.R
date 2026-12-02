@@ -3,8 +3,9 @@
 # CRAN: https://CRAN.R-project.org/package=endtoend
 # =============================================================================
 
-# Install the package from CRAN if not already installed
-if (!requireNamespace("endtoend", quietly = TRUE)) {
+# Install (or update) the package from CRAN; version 2.30 or later is required
+if (!requireNamespace("endtoend", quietly = TRUE) ||
+    packageVersion("endtoend") < "2.30") {
   install.packages("endtoend")
 }
 
@@ -48,8 +49,7 @@ dist2 <- "beta"
 p21   <- 3
 p22   <- 1
 
-# Note: by default plotspdf = TRUE exports plots as a PDF in the working directory.
-# Set plotspdf = FALSE to skip PDF export.
+# Note: set plotspdf = TRUE to also export the plots as a PDF file in the working directory.
 out <- stochastic_ETE(dist1, p11, p12, dist2, p21, p22, L = 7, N = 5, M = 5e3)
 
 head(out$data)  # Simulated values (first rows)

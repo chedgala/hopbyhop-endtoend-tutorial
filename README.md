@@ -13,9 +13,9 @@ The two scripts in this repository provide minimal, self-contained examples cove
 ## Requirements
 
 - [R](https://cloud.r-project.org/) (any recent version)
-- CRAN packages `hopbyhop` and `endtoend`
+- CRAN packages `hopbyhop` (version 3.42 or later) and `endtoend` (version 2.30 or later)
 
-Install both packages directly from CRAN:
+Install (or update) both packages directly from CRAN:
 
 ```r
 install.packages(c("hopbyhop", "endtoend"))
@@ -44,7 +44,7 @@ source("hopbyhop_tutorial.R")
 source("endtoend_tutorial.R")
 ```
 
-> **Note:** By default (`plotspdf = TRUE`), `stochastic_HBH()` and `stochastic_ETE()` export summary plots as PDF files in the current working directory. Set `plotspdf = FALSE` if you only want the numerical output.
+> **Note:** Set `plotspdf = TRUE` in `stochastic_HBH()` and `stochastic_ETE()` to also export the summary plots as a PDF file in the current working directory (`FALSE` by default).
 
 ## Available Functions
 
@@ -68,13 +68,13 @@ source("endtoend_tutorial.R")
 
 - `p1`: Data packet success probability, $p_1 \in (0, 1)$.
 - `p2`: Acknowledgment (ACK) packet success probability, $p_2 \in (0, 1)$.
-- `L`: Maximum number of transmissions per hop / end-to-end attempt (use `L = Inf` for unlimited retransmissions).
+- `L`: Maximum number of transmissions per hop / end-to-end attempt (use `L = Inf` for an unlimited number of transmissions).
 - `N`: Number of hops.
 - `M`: Number of Monte Carlo replicates.
 - `dist1`, `dist2`: Probability distributions for random $p_1$ and $p_2$ (`"uniform"` or `"beta"`).
 - `p11`, `p12` / `p21`, `p22`: Distribution parameters — lower/upper bounds for `"uniform"`, or `shape1` ($\alpha$) and `shape2` ($\beta$) for `"beta"`.
 - `printout`: Logical (`TRUE` by default); prints numerical summaries and displays plots.
-- `plotspdf`: Logical (`TRUE` by default); exports plots as a PDF file in the working directory.
+- `plotspdf`: Logical (`FALSE` by default); if `TRUE`, exports plots as a PDF file in the working directory.
 
 ## Citation
 
@@ -85,14 +85,16 @@ If you use these packages or tutorials in your research, please cite:
   author       = {Galarza, Christian E. and Palma, Jonathan M.},
   title        = {{hopbyhop}: Transmissions and Receptions in a Hop by Hop Network},
   howpublished = {\url{https://CRAN.R-project.org/package=hopbyhop}},
-  year         = {2019}
+  note         = {R package version 3.42},
+  year         = {2026}
 }
 
 @misc{endtoendCRAN,
   author       = {Galarza, Christian E. and Palma, Jonathan M.},
   title        = {{endtoend}: Transmissions and Receptions in an End to End Network},
   howpublished = {\url{https://CRAN.R-project.org/package=endtoend}},
-  year         = {2019}
+  note         = {R package version 2.30},
+  year         = {2026}
 }
 ```
 
